@@ -1,0 +1,756 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&family=Tiro+Devanagari+Marathi&display=swap');
+
+/* GLOBAL FONT & COLOR VARIABLES */
+:root {
+    --color-primary: #cda034; /* Slightly softer gold */
+    --color-secondary: #a83a3a; /* Deeper red */
+    --color-text: #333333;
+    --color-background: #fdfaf5; /* Very light, warm background */
+    --color-card-bg: #ffffff;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Lato', sans-serif;
+    --font-names: 'Tiro Devanagari Marathi', serif;
+}
+
+/* ---------- Body & Global Reset ---------- */
+body {
+    font-family: var(--font-body);
+    background: var(--color-background);
+    color: var(--color-text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative; /* For absolute positioning of decorative elements */
+}
+
+/* Global Decorative Background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="%23efe7db" opacity="0.6"/></svg>'); /* Subtle dots */
+    background-repeat: repeat;
+    opacity: 0.7;
+    z-index: -1;
+}
+
+/* ---------- Container ---------- */
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1; /* Ensure content is above decorative body background */
+}
+
+/* ---------- Headings ---------- */
+h2 {
+    font-family: var(--font-heading);
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 25px;
+    color: var(--color-secondary);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 2.8em; /* Larger for impact */
+    position: relative;
+    padding-bottom: 10px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: var(--color-primary);
+    border-radius: 5px;
+}
+
+/* --- Card Base Style --- */
+.card {
+    background: var(--color-card-bg);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- Hero Section ---------- */
+.hero {
+    text-align: center;
+    background: linear-gradient(135deg, #fffaf0, #f8f0e6);
+    border: 3px solid var(--color-primary);
+    padding: 50px 20px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden; /* To contain pseudo-elements */
+}
+
+/* Background flourish for hero */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    width: 100px;
+    height: 100px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 0 L100 50 L50 100 L0 50 Z" fill="%23f5e9d9" opacity="0.7"/></svg>');
+    background-size: contain;
+    transform: rotate(45deg);
+    z-index: 0;
+    opacity: 0.6;
+}
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 100px;
+    height: 100px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 0 L100 50 L50 100 L0 50 Z" fill="%23f5e9d9" opacity="0.7"/></svg>');
+    background-size: contain;
+    transform: rotate(225deg);
+    z-index: 0;
+    opacity: 0.6;
+}
+
+.hero > div {
+    position: relative; /* Ensure content is above flourishes */
+    z-index: 1;
+}
+
+
+.hero-img {
+    width: 100%;
+    max-width: 350px; /* Slightly smaller for elegance */
+    height: 350px; /* Fixed height to ensure perfect circle */
+    object-fit: cover; /* Ensures image covers the area */
+    margin: 25px auto 25px;
+    border-radius: 50%; /* Making the image circular */
+    border: 5px solid var(--color-primary);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    display: block; /* Ensure it's centered as a block element */
+}
+
+.small {
+    font-size: 1rem;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.names {
+    font-family: var(--font-names);
+    font-size: 4em; /* Larger names */
+    font-weight: 700;
+    color: var(--color-secondary);
+    margin: 15px 0;
+    line-height: 1.1;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+}
+
+.names span {
+    color: var(--color-primary);
+    font-size: 0.8em; /* Smaller ampersand */
+    vertical-align: middle;
+    margin: 0 10px;
+}
+
+.subtitle,
+.date {
+    color: var(--color-text);
+    font-size: 1.25rem;
+    margin: 8px 0;
+    font-weight: 400;
+}
+
+/* --- Countdown --- */
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.box {
+    /* **COUNTDOWN BACKGROUND COLOR FIX** */
+    background: #fdf2e9; /* Light, warm background for countdown boxes */
+    border-radius: 15px;
+    padding: 20px 15px;
+    min-width: 70px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    border: 1px solid var(--color-primary);
+    font-weight: 600;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.num {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.lbl {
+    font-size: 0.85rem;
+    color: var(--color-text);
+    text-transform: uppercase;
+}
+
+/* --- Buttons --- */
+.btn-group,
+.rsvp-actions {
+    display: flex; /* Apply flex to both groups */
+    justify-content: center; /* Default centering for large screens */
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+    width: 100%; /* Ensure flex container takes full width */
+}
+
+.btn {
+    background: linear-gradient(135deg, var(--color-primary), #e6b052);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 35px;
+    text-decoration: none;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block; /* Essential for padding/sizing */
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.btn.ghost {
+    background: transparent;
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+    box-shadow: none;
+}
+
+.btn.ghost:hover {
+    background: var(--color-primary);
+    color: white;
+}
+
+/* ****************************************************** */
+/* ********** CREATIVE & RESPONSIVE SECTIONS ********** */
+/* ****************************************************** */
+
+/* ---------- 1. Invitation Section ---------- */
+#invitation {
+    background: var(--color-card-bg); /* White card background */
+    padding: 40px; /* More padding */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    margin-bottom: 50px;
+    border-radius: 25px;
+    position: relative; /* For decorative elements */
+    overflow: hidden; /* Hide overflow of decorative elements */
+}
+
+#invitation p {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    color: #4a4a4a;
+    line-height: 1.8;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* Decorative corner element for Invitation */
+#invitation::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 150px;
+    height: 150px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0 0 L100 0 L100 100 C70 70 30 70 0 100 Z" fill="%23f0e0d0" opacity="0.8"/></svg>'); /* Abstract corner flourish */
+    background-size: contain;
+    z-index: 0;
+    transform: rotate(0deg);
+}
+
+#invitation::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 150px;
+    height: 150px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0 0 L100 0 L100 100 C70 70 30 70 0 100 Z" fill="%23f0e0d0" opacity="0.8"/></svg>');
+    background-size: contain;
+    z-index: 0;
+    transform: rotate(180deg);
+}
+
+#invitation h2 {
+    position: relative;
+    z-index: 1; /* Ensure heading is above decorative elements */
+}
+#invitation .card {
+    background: none; /* Remove card background inside the section */
+    box-shadow: none;
+    padding: 0;
+}
+
+
+/* ---------- 2. Event Schedule ---------- */
+#events {
+    background: linear-gradient(160deg, #fefefe, #fcfcfc);
+    border: 1px solid #eee;
+    padding: 40px 20px;
+    border-radius: 25px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
+    margin-bottom: 50px;
+}
+
+.events {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.event.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    background: var(--color-card-bg);
+    border: 2px solid var(--color-primary); /* Stronger border */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.event.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    background: linear-gradient(to right, var(--color-primary), var(--color-secondary));
+    border-radius: 20px 20px 0 0;
+}
+
+.event .day {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+    background: #ffecc0;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.event .title {
+    font-family: var(--font-heading);
+    font-size: 1.6rem; /* Larger titles */
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: 8px 0;
+    line-height: 1.3;
+}
+
+.event .time {
+    font-size: 1.15rem;
+    color: #777;
+    margin-top: 10px;
+    border-top: 1px dashed #ccc;
+    padding-top: 12px;
+    width: 80%; /* Shorter dashed line */
+}
+
+/* ---------- 3. Venue Section ---------- */
+#venue {
+    background: linear-gradient(145deg, #fef2e6, #fdf9f4); /* Lighter, warmer gradient */
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(184, 134, 11, 0.1);
+    margin-bottom: 50px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative pattern for venue background */
+#venue::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><path d="M10 0 L20 0 L20 10 L30 10 L30 20 L40 20 L40 30 L50 30 L50 40 L60 40 L60 50 L50 50 L50 60 L40 60 L40 50 L30 50 L30 40 L20 40 L20 30 L10 30 L10 20 L0 20 L0 10 L10 10 Z" fill="%23f0e0d0" opacity="0.3"/></svg>'); /* Geometric pattern */
+    background-repeat: repeat;
+    z-index: 0;
+}
+#venue .card {
+    position: relative;
+    z-index: 1; /* Ensure content is above pattern */
+    background: var(--color-card-bg);
+}
+
+
+.venue-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+    align-items: center;
+    background: var(--color-card-bg);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.venue-img {
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.3;
+    background: var(--color-secondary);
+    color: white;
+    border-radius: 20px;
+    padding: 40px 20px;
+    border: 4px solid var(--color-primary);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px; /* Ensure a good height */
+}
+
+.venue-info .title {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+    margin-bottom: 10px;
+}
+
+.venue-info .desc {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    color: #555;
+}
+
+/* For larger screens, buttons start left-aligned, but we removed this rule from here */
+/* #venue .rsvp-actions {
+    justify-content: flex-start;
+} */
+
+/* ---------- 4. RSVP Section ---------- */
+#rsvp {
+    background: var(--color-secondary); /* Main color for RSVP section */
+    padding: 40px;
+    border-radius: 25px;
+    color: white;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+#rsvp::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 150px;
+    height: 150px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0 100 L100 100 L100 0 C70 30 30 30 0 0 Z" fill="%23b8860b" opacity="0.4"/></svg>'); /* Reverse abstract corner */
+    background-size: contain;
+    z-index: 0;
+}
+#rsvp::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: -30px;
+    width: 150px;
+    height: 150px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0 100 L100 100 L100 0 C70 30 30 30 0 0 Z" fill="%23b8860b" opacity="0.4"/></svg>');
+    background-size: contain;
+    transform: rotate(180deg);
+    z-index: 0;
+}
+
+#rsvp h2 {
+    color: white;
+    margin-top: 0;
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 1;
+}
+#rsvp h2::after {
+    background: white; /* White underline for heading */
+}
+
+#rsvp .card {
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--color-text);
+    padding: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+#rsvp p {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* For large screens, keep the buttons centered */
+#rsvp .rsvp-actions {
+    justify-content: center;
+}
+
+#rsvp .rsvp-actions .btn {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+#rsvp .rsvp-actions .btn.ghost {
+    border-color: var(--color-secondary);
+    color: var(--color-secondary);
+}
+
+#rsvp .rsvp-actions .btn.ghost:hover {
+    background: var(--color-secondary);
+    color: white;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    text-align: center;
+    color: var(--color-primary);
+    font-size: 1.15rem;
+    padding: 30px 0;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-top: 40px;
+}
+
+/* ---------- Music Button ---------- */
+.music-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: var(--color-secondary);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 60px; /* Slightly larger */
+    height: 60px; /* Slightly larger */
+    font-size: 24px; /* Larger icon */
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    transition: background 0.3s ease, transform 0.3s ease;
+    z-index: 100;
+}
+
+.music-btn:hover {
+    background: var(--color-primary);
+    transform: scale(1.15) rotate(5deg);
+}
+
+/* ****************************************************** */
+/* ************ RESPONSIVE CORRECTIONS ************ */
+/* ****************************************************** */
+
+@media (max-width: 768px) {
+    /* General adjustments */
+    .container {
+        padding: 15px;
+    }
+    h2 {
+        font-size: 2.2em;
+    }
+    h2::after {
+        width: 50px;
+    }
+
+    /* Hero Section */
+    .names {
+        font-size: 3em;
+    }
+    .names span {
+        margin: 0 5px;
+    }
+    .subtitle, .date {
+        font-size: 1.1rem;
+    }
+    .hero-img {
+        max-width: 280px;
+        height: 280px;
+    }
+    
+    /* Countdown */
+    .countdown {
+        gap: 8px;
+    }
+    .box {
+        min-width: 55px;
+        padding: 15px 8px;
+    }
+    .num {
+        font-size: 26px;
+    }
+    .lbl {
+        font-size: 0.8rem;
+    }
+
+    /* Sections */
+    #invitation, #events, #venue, #rsvp {
+        padding: 30px 20px;
+    }
+    #invitation p {
+        font-size: 1.05rem;
+    }
+    
+    /* Event Schedule */
+    .events {
+        grid-template-columns: 1fr; /* Stack events on smaller screens */
+    }
+    .event.card {
+        padding: 25px;
+    }
+    .event .title {
+        font-size: 1.4rem;
+    }
+    .event .time {
+        font-size: 1.05rem;
+    }
+    
+    /* Venue Section */
+    .venue-grid {
+        grid-template-columns: 1fr; /* Stack venue info */
+        text-align: center;
+        padding: 25px;
+    }
+    /* --- FINAL FIXES FOR VENUE CENTERING --- */
+    .venue-info {
+        text-align: center;
+        width: 100%; /* Force it to take full width */
+        margin: 0 auto; /* Allow auto-margin centering if needed */
+    }
+    .venue-img {
+        font-size: 1.5rem;
+        padding: 30px;
+        min-height: 150px;
+        max-width: 80%;
+        margin: 0 auto 20px auto;
+        background-image: url(hall.jpg);
+        background-size: cover;
+    }
+    #venue .rsvp-actions {
+        justify-content: center; /* Center buttons when stacked */
+        /* Additional properties to treat it as a centered block container on mobile */
+        width: 100%; 
+        max-width: 300px; /* Optional: constrain the width of the button group container itself */
+        margin: 0 auto; /* Center the button group container */
+    }
+    
+    /* Button Groups */
+    .btn-group,
+    .rsvp-actions {
+        flex-direction: column;
+        gap: 12px;
+    }
+    .btn {
+        width: 100%;
+        max-width: 280px; /* Constrain width of stacked buttons */
+        margin: 0 auto;
+    }
+
+    .hero::before, .hero::after,
+    #invitation::before, #invitation::after,
+    #rsvp::before, #rsvp::after {
+        width: 100px;
+        height: 100px;
+    }
+
+    .music-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+    h2 {
+        font-size: 1.8em;
+    }
+    .names {
+        font-size: 2.5em;
+    }
+    .hero-img {
+        max-width: 220px;
+        height: 220px;
+    }
+    .countdown {
+        gap: 5px;
+    }
+    .box {
+        min-width: 45px;
+        padding: 10px 5px;
+    }
+    .num {
+        font-size: 20px;
+    }
+    .lbl {
+        font-size: 0.7em;
+    }
+
+    #invitation p {
+        font-size: 1rem;
+    }
+    .event .title {
+        font-size: 1.2rem;
+    }
+    .venue-info .title {
+        font-size: 1.5rem;
+    }
+
+    .hero::before, .hero::after,
+    #invitation::before, #invitation::after,
+    #rsvp::before, #rsvp::after {
+        width: 70px;
+        height: 70px;
+    }
+
+    .music-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+        bottom: 15px;
+        right: 15px;
+    }
+}
